@@ -5,40 +5,278 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — MuseBox</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #090d16; color: #f8fafc; line-height: 1.7; margin: 0; padding: 40px 20px; }
-    main { max-width: 760px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 36px; }
-    h1 { margin-top: 0; }
-    h2 { margin-top: 26px; color: #06b6d4; font-size: 1.15rem; }
-    p, li { color: #cbd5e1; }
-    a { color: #06b6d4; }
+    :root {
+      --bg: #ffffff; --surface: #f4f6fa; --border: #dce3ee;
+      --cyan: #0284c7; --text: #0f172a; --muted: #334155; --cta-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0d14; --surface: #121826; --border: #243047;
+        --cyan: #38bdf8; --text: #f8fafc; --muted: #cbd5e1; --cta-text: #06131c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; margin: 0; padding: 28px 16px 48px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .back-link { color: var(--cyan); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--cyan); color: var(--cta-text); border-color: var(--cyan); }
+    main { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    h2 { margin-top: 26px; color: var(--cyan); font-size: 1.12rem; }
+    p, li { color: var(--muted); }
+    a { color: var(--cyan); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Privacy Policy for MuseBox</h1>
-    <p><strong>Effective Date:</strong> December 19, 2026</p>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" id="top-back" href="index.html">← MuseBox</a>
+      <div class="lang-bar" id="lang-bar" aria-label="Language selector"></div>
+    </div>
 
-    <p>MuseBox is an offline-first music and vocal practice application. All audio analysis, pitch tracking, playback, and practice recordings happen 100% locally on your device.</p>
+    <main id="doc-content">
+      <h1>Privacy Policy for MuseBox</h1>
+      <p><strong>Effective Date:</strong> December 24, 2026</p>
+      <p>MuseBox is an offline-first music and vocal practice application. All audio analysis, pitch tracking, playback, and practice recordings happen 100% locally on your device.</p>
 
-    <h2>1. Microphone Permission &amp; Audio Data</h2>
-    <p>MuseBox requests microphone access (<code>RECORD_AUDIO</code>) solely to analyze your live pitch in real time and—only when you explicitly tap Record—save a local WAV practice take on your device. <strong>We never transmit, stream, upload, or share any microphone audio or recordings to external servers.</strong></p>
+      <h2>1. Microphone Permission &amp; Audio Data</h2>
+      <p>MuseBox requests microphone access (<code>RECORD_AUDIO</code> / iOS Microphone) solely to analyze your live pitch, chords, BPM, or loudness in real time and—only when you explicitly tap Record—save a local WAV practice take on your device. <strong>We never transmit, stream, upload, or share any microphone audio or recordings to external servers.</strong></p>
 
-    <h2>2. Anonymous Product Analytics &amp; Privacy</h2>
-    <ul>
-      <li>We do <strong>not</strong> collect personal information, require accounts, read hardware device identifiers (IDFA, IMEI, Android ID, or MAC), or track you across apps or websites.</li>
-      <li>MuseBox contains <strong>zero</strong> third-party advertising SDKs.</li>
-      <li>To understand which tools are most helpful and improve stability, MuseBox sends lightweight, strictly anonymous product interaction events (such as which tool was opened, session duration, selected theme/language, and OS/app version) using a locally generated random anonymous ID to <strong>Mixpanel (US)</strong>. Mixpanel derives coarse country/region/city analytics from the request IP and immediately discards the IP address without storing it. MuseBox never requests GPS/precise location and never uploads audio, microphone input, or practice content.</li>
-    </ul>
+      <h2>2. Anonymous Product Analytics &amp; Privacy</h2>
+      <ul>
+        <li>We do <strong>not</strong> collect personal information, require accounts, read hardware device identifiers (IDFA, IMEI, Android ID, or MAC), or track you across apps or websites.</li>
+        <li>MuseBox contains <strong>zero</strong> third-party advertising SDKs.</li>
+        <li>To understand which tools are most helpful and improve stability, MuseBox sends lightweight, strictly anonymous product interaction events (such as which tool was opened, session duration, selected theme/language, and OS/app version) using a locally generated random anonymous ID to <strong>Mixpanel (US)</strong>. Mixpanel derives coarse country/region/city analytics from the request IP and immediately discards the IP address without storing it. MuseBox never requests GPS/precise location and never uploads audio, microphone input, or practice content.</li>
+      </ul>
 
-    <h2>3. Voluntary Tips &amp; In-App Purchases</h2>
-    <p>All core music and vocal practice tools in MuseBox are 100% free and ad-free. Optional one-time tips (which permanently unlock bonus studio accent themes as a thank-you) are processed exclusively by Google Play Billing or the Apple App Store. We never see or store your payment card details.</p>
+      <h2>3. Voluntary Tips &amp; In-App Purchases</h2>
+      <p>All 24 core music and vocal practice tools in MuseBox are 100% free and ad-free. Optional one-time tips (which permanently unlock bonus studio accent themes as a thank-you) are processed exclusively by Google Play Billing or the Apple App Store. We never see or store your payment card details.</p>
 
-    <h2>4. Data Deletion</h2>
-    <p>You can delete individual recordings and loop bookmarks inside the app at any time, or remove all local app data permanently by uninstalling MuseBox.</p>
+      <h2>4. Data Deletion</h2>
+      <p>You can delete individual recordings and loop bookmarks inside the app at any time, or remove all local app data and reset your local anonymous analytics ID permanently by uninstalling MuseBox.</p>
 
-    <h2>5. Contact</h2>
-    <p>Questions or support requests: contact us at <a href="mailto:wukongsun.monkeyking@gmail.com">wukongsun.monkeyking@gmail.com</a>.</p>
-    <p style="margin-top: 28px;"><a href="index.html">← Back to MuseBox Home</a></p>
-  </main>
+      <h2>5. Contact</h2>
+      <p>Questions or support requests: contact us at <a href="mailto:wukongsun.monkeyking@gmail.com">wukongsun.monkeyking@gmail.com</a>.</p>
+    </main>
+  </div>
+
+  <script>
+    const LANGS = [
+      ['en', 'EN'], ['zh-CN', '简中'], ['zh-TW', '繁中'], ['ja', '日本語'],
+      ['ko', '한국어'], ['es', 'ES'], ['de', 'DE'], ['fr', 'FR']
+    ];
+    const MAIL = '<a href="mailto:wukongsun.monkeyking@gmail.com">wukongsun.monkeyking@gmail.com</a>';
+    const DOCS = {
+      'en': {
+        title: 'Privacy Policy — MuseBox', back: '← Back to MuseBox',
+        html: `
+          <h1>Privacy Policy for MuseBox</h1>
+          <p><strong>Effective Date:</strong> December 24, 2026</p>
+          <p>MuseBox is an offline-first music and vocal practice application. All audio analysis, pitch tracking, playback, and practice recordings happen 100% locally on your device.</p>
+          <h2>1. Microphone Permission &amp; Audio Data</h2>
+          <p>MuseBox requests microphone access solely to analyze your live pitch, chords, BPM, or loudness in real time and—only when you explicitly tap Record—save a local WAV practice take on your device. <strong>We never transmit, stream, upload, or share any microphone audio or recordings to external servers.</strong></p>
+          <h2>2. Anonymous Product Analytics &amp; Privacy</h2>
+          <ul>
+            <li>We do <strong>not</strong> collect personal information, require accounts, read hardware device identifiers (IDFA, IMEI, Android ID, or MAC), or track you across apps or websites.</li>
+            <li>MuseBox contains <strong>zero</strong> third-party advertising SDKs.</li>
+            <li>To understand which tools are most helpful and improve stability, MuseBox sends lightweight, strictly anonymous product interaction events (such as which tool was opened, session duration, selected theme/language, and OS/app version) using a locally generated random anonymous ID to <strong>Mixpanel (US)</strong>. Mixpanel derives coarse country/region/city analytics from the request IP and immediately discards the IP address without storing it. MuseBox never requests GPS/precise location and never uploads audio, microphone input, or practice content.</li>
+          </ul>
+          <h2>3. Voluntary Tips &amp; In-App Purchases</h2>
+          <p>All 24 core music and vocal practice tools in MuseBox are 100% free and ad-free. Optional one-time tips (which permanently unlock bonus studio accent themes as a thank-you) are processed exclusively by Google Play Billing or the Apple App Store. We never see or store your payment card details.</p>
+          <h2>4. Data Deletion</h2>
+          <p>You can delete individual recordings and loop bookmarks inside the app at any time, or remove all local app data and reset your local anonymous analytics ID permanently by uninstalling MuseBox.</p>
+          <h2>5. Contact</h2>
+          <p>Questions or support requests: contact us at ${MAIL}.</p>`
+      },
+      'zh-CN': {
+        title: '隐私政策 — 乐匣 MuseBox', back: '← 返回乐匣 MuseBox',
+        html: `
+          <h1>乐匣（MuseBox）隐私政策</h1>
+          <p><strong>生效日期：</strong>2026 年 12 月 24 日</p>
+          <p>乐匣（MuseBox）是一款本地优先的音乐与声乐练习工具应用。所有音频分析、音准追踪、乐器合成、慢放处理及练习录音均 100% 在您的设备本地完成。</p>
+          <h2>1. 麦克风权限与音频数据</h2>
+          <p>应用仅在您使用音准仪、调音器、实时和弦、测速、分贝仪等工具时请求麦克风权限，用于本地实时音频分析；仅在您主动点击录制时将 WAV 录音文件保存在本机。<strong>我们绝不会向任何外部服务器传输、上传或共享您的麦克风音频或录音内容。</strong></p>
+          <h2>2. 匿名使用统计与隐私保护</h2>
+          <ul>
+            <li>我们<strong>不会</strong>收集您的姓名、手机号、账号信息，<strong>不会</strong>读取设备硬件标识（IDFA、IMEI、Android ID、MAC 地址等），也<strong>不会</strong>进行跨应用或跨网站广告追踪。</li>
+            <li>应用内<strong>不含任何</strong>第三方广告 SDK。</li>
+            <li>为了解各工具的使用热度并持续优化产品，应用仅通过本地随机生成的匿名 ID 向 <strong>Mixpanel（美国）</strong> 上报极轻量的匿名功能交互计数（例如打开的工具名、使用时长、浅/深色主题、语言及系统/应用版本）。Mixpanel 服务端仅根据网络请求 IP 解析粗略的国家/地区/城市分布并立即丢弃原始 IP，不落盘存储。应用绝不申请 GPS 精确定位，也绝不上传任何音频或练琴内容。</li>
+          </ul>
+          <h2>3. 自愿赞赏与内购</h2>
+          <p>乐匣（MuseBox）的全部 24 项核心工具永久免费且无广告。设置页中可选的一次性赞赏支持（赞赏后永久解锁额外工作室强调色主题）完全由 Apple App Store 或 Google Play 官方结算系统处理，我们无法查看或保存您的支付卡信息。</p>
+          <h2>4. 数据删除</h2>
+          <p>您可随时在应用内删除任意录音与循环书签；卸载应用即可永久清除全部本地数据并重置本地随机匿名统计 ID。</p>
+          <h2>5. 联系我们</h2>
+          <p>如有隐私相关疑问或建议，请发邮件至：${MAIL}。</p>`
+      },
+      'zh-TW': {
+        title: '隱私政策 — 樂匣 MuseBox', back: '← 返回樂匣 MuseBox',
+        html: `
+          <h1>樂匣（MuseBox）隱私政策</h1>
+          <p><strong>生效日期：</strong>2026 年 12 月 24 日</p>
+          <p>樂匣（MuseBox）是一款本機優先的音樂與聲樂練習應用。所有音訊分析、音準追蹤、樂器合成、慢放處理及練習錄音均 100% 在您的裝置本機完成。</p>
+          <h2>1. 麥克風權限與音訊資料</h2>
+          <p>本應用僅在您使用音準、調音器、即時和弦、測速或分貝計等工具時請求麥克風權限，僅供本機即時分析；僅在您主動點選錄音時將 WAV 檔案儲存於本機。<strong>我們絕不會將任何麥克風音訊或錄音傳送、上傳或分享至外部伺服器。</strong></p>
+          <h2>2. 匿名使用統計與隱私保護</h2>
+          <ul>
+            <li>我們<strong>不會</strong>收集個人身分資料、不需要登入帳號、<strong>不會</strong>讀取硬體識別碼（IDFA、IMEI、Android ID、MAC），也不進行跨應用廣告追蹤。</li>
+            <li>本應用<strong>不含任何</strong>第三方廣告 SDK。</li>
+            <li>為了解各項工具的使用情況並改善體驗，本應用僅透過本機隨機生成的匿名 ID，向 <strong>Mixpanel（美國）</strong> 傳送極輕量的匿名互動事件（如開啟的工具、使用時長、淺/深色主題、語言及系統/版本）。Mixpanel 僅依請求 IP 解析粗略的國家/地區/城市分佈並立即捨棄原始 IP，不予儲存。本應用絕不請求 GPS 精確定位，亦不上傳任何音訊或練習內容。</li>
+          </ul>
+          <h2>3. 自願贊賞與應用程式內購買</h2>
+          <p>樂匣全部 24 項核心工具均永久免費且無廣告。設定頁中可選的一次性贊賞（可永久解鎖額外主題強調色）完全由 Apple App Store 或 Google Play 處理，我們不會接觸或儲存您的付款卡資訊。</p>
+          <h2>4. 資料刪除</h2>
+          <p>您可隨時於應用內刪除錄音與循環書籤；移除本應用即可永久清除所有本機資料並重設本機隨機匿名 ID。</p>
+          <h2>5. 聯絡我們</h2>
+          <p>如有任何疑問或支援需求，請聯繫：${MAIL}。</p>`
+      },
+      'ja': {
+        title: 'プライバシーポリシー — MuseBox', back: '← MuseBox へ戻る',
+        html: `
+          <h1>MuseBox プライバシーポリシー</h1>
+          <p><strong>発効日：</strong>2026年12月24日</p>
+          <p>MuseBoxはオフラインファーストの音楽・ボーカル練習アプリです。音声解析、音程トラッキング、再生、練習録音はすべて端末内で100%ローカル処理されます。</p>
+          <h2>1. マイク権限と音声データ</h2>
+          <p>マイク権限はリアルタイムの音程・コード・BPM・音量解析、およびユーザーが明示的に録音を開始した場合のローカルWAV保存のみに使用されます。<strong>マイク音声や録音データが外部サーバーへ送信・アップロードされることは一切ありません。</strong></p>
+          <h2>2. 匿名利用統計とプライバシー</h2>
+          <ul>
+            <li>個人情報の収集、アカウント登録、ハードウェア識別子（IDFA・IMEI・Android ID・MAC等）の取得、クロスアプリ追跡は一切行いません。</li>
+            <li>サードパーティ広告SDKは一切含まれていません。</li>
+            <li>どのツールが役立っているかを把握し品質を改善するため、端末内で生成したランダム匿名IDを用いて最小限の匿名イベント（開いたツール名、利用時間、テーマ/言語、OS/アプリ版）を <strong>Mixpanel（米国）</strong> へ送信します。MixpanelはIPから大まかな国・地域・都市のみを算出し、元のIPアドレスは保存せず即座に破棄します。GPS位置情報や音声内容は一切収集しません。</li>
+          </ul>
+          <h2>3. 任意の応援チップ（アプリ内課金）</h2>
+          <p>24個のコア機能はすべて無料・広告なしです。設定画面からの任意の1回限りの応援（特典テーマを永久解放）はApple App StoreまたはGoogle Play決済のみを通じて処理され、カード情報を当方が保持することはありません。</p>
+          <h2>4. データの削除</h2>
+          <p>録音データやブックマークはアプリ内からいつでも削除でき、アプリをアンインストールすることで全ローカルデータと匿名IDが完全に削除されます。</p>
+          <h2>5. お問い合わせ</h2>
+          <p>ご質問・サポートはこちらまでご連絡ください：${MAIL}</p>`
+      },
+      'ko': {
+        title: '개인정보 처리방침 — MuseBox', back: '← MuseBox로 돌아가기',
+        html: `
+          <h1>MuseBox 개인정보 처리방침</h1>
+          <p><strong>시행일:</strong> 2026년 12월 24일</p>
+          <p>MuseBox는 오프라인 우선 음악 및 보컬 연습 앱입니다. 모든 오디오 분석, 음정 추적, 재생 및 연습 녹음은 100% 사용자 기기 내에서 처리됩니다.</p>
+          <h2>1. 마이크 권한 및 오디오 데이터</h2>
+          <p>마이크 권한은 실시간 음정, 코드, BPM, 음량 분석 및 사용자가 직접 녹음을 누른 경우 기기 내 WAV 파일 저장에만 사용됩니다. <strong>마이크 입력이나 녹음 파일은 절대 외부 서버로 전송·업로드되지 않습니다.</strong></p>
+          <h2>2. 익명 제품 분석 및 개인정보 보호</h2>
+          <ul>
+            <li>개인정보를 수집하지 않으며 계정 가입이 필요 없고, 하드웨어 식별자(IDFA, IMEI, Android ID, MAC)를 읽거나 앱 간 추적을 하지 않습니다.</li>
+            <li>제3자 광고 SDK가 전혀 포함되어 있지 않습니다.</li>
+            <li>기능 개선을 위해 기기에서 임의 생성된 익명 ID로 최소한의 익명 상호작용 이벤트(열린 도구, 사용 시간, 테마/언어, OS/앱 버전)만 <strong>Mixpanel(미국)</strong>으로 전송합니다. Mixpanel은 요청 IP에서 대략적인 국가/지역/도시 통계만 산출한 뒤 IP를 저장하지 않고 즉시 폐기합니다. GPS 정밀 위치나 오디오 데이터는 절대 포함되지 않습니다.</li>
+          </ul>
+          <h2>3. 자발적 후원 및 인앱 결제</h2>
+          <p>24개 핵심 도구는 모두 무료이며 광고가 없습니다. 설정에서 선택할 수 있는 일회성 후원(보너스 테마 영구 잠금 해제)은 Apple App Store 또는 Google Play 결제를 통해서만 처리됩니다.</p>
+          <h2>4. 데이터 삭제</h2>
+          <p>앱 내에서 녹음과 북마크를 언제든 삭제할 수 있으며, 앱을 삭제하면 모든 로컬 데이터와 익명 ID가 영구 제거됩니다.</p>
+          <h2>5. 문의처</h2>
+          <p>문의 및 지원: ${MAIL}</p>`
+      },
+      'es': {
+        title: 'Política de Privacidad — MuseBox', back: '← Volver a MuseBox',
+        html: `
+          <h1>Política de Privacidad de MuseBox</h1>
+          <p><strong>Fecha de entrada en vigor:</strong> 24 de diciembre de 2026</p>
+          <p>MuseBox es una aplicación de práctica musical y vocal diseñada para funcionar sin conexión. Todo el análisis de audio, seguimiento de tono, reproducción y grabaciones ocurren 100% en tu dispositivo.</p>
+          <h2>1. Permiso de micrófono y datos de audio</h2>
+          <p>MuseBox solicita acceso al micrófono únicamente para analizar tu afinación, acordes, BPM o nivel sonoro en tiempo real y, solo cuando pulsas Grabar, guardar una toma WAV local. <strong>Nunca transmitimos, subimos ni compartimos audio del micrófono o grabaciones a servidores externos.</strong></p>
+          <h2>2. Analítica anónima y privacidad</h2>
+          <ul>
+            <li><strong>No</strong> recopilamos datos personales, no exigimos cuentas, no leemos identificadores de hardware (IDFA, IMEI, Android ID o MAC) y no realizamos seguimiento entre apps.</li>
+            <li>MuseBox no incluye ningún SDK de publicidad de terceros.</li>
+            <li>Para saber qué herramientas son más útiles, MuseBox envía eventos estrictamente anónimos (herramienta abierta, duración, tema/idioma y versión del sistema/app) mediante un ID aleatorio local a <strong>Mixpanel (EE. UU.)</strong>. Mixpanel obtiene país/región/ciudad aproximados a partir de la IP y descarta la IP de inmediato sin almacenarla. Nunca solicitamos ubicación GPS precisa ni enviamos audio.</li>
+          </ul>
+          <h2>3. Propinas voluntarias y compras integradas</h2>
+          <p>Las 24 herramientas principales son 100% gratuitas y sin anuncios. Las propinas opcionales de un solo pago (que desbloquean temas adicionales) son procesadas exclusivamente por Apple App Store o Google Play.</p>
+          <h2>4. Eliminación de datos</h2>
+          <p>Puedes eliminar grabaciones y marcadores en cualquier momento dentro de la app, o desinstalar MuseBox para borrar permanentemente todos los datos locales y restablecer el ID anónimo.</p>
+          <h2>5. Contacto</h2>
+          <p>Consultas o soporte: ${MAIL}.</p>`
+      },
+      'de': {
+        title: 'Datenschutzerklärung — MuseBox', back: '← Zurück zu MuseBox',
+        html: `
+          <h1>Datenschutzerklärung für MuseBox</h1>
+          <p><strong>Gültig ab:</strong> 24. Dezember 2026</p>
+          <p>MuseBox ist eine Offline-first-App für Musik- und Gesangsübungen. Sämtliche Audioanalysen, Tonhöhenerkennung, Wiedergabe und Aufnahmen erfolgen zu 100 % lokal auf deinem Gerät.</p>
+          <h2>1. Mikrofonberechtigung &amp; Audiodaten</h2>
+          <p>MuseBox benötigt Zugriff auf das Mikrofon ausschließlich für Echtzeit-Tonhöhen-, Akkord-, BPM- und Lautstärkeanalysen sowie – nur nach aktivem Start – zum lokalen Speichern von WAV-Aufnahmen. <strong>Mikrofondaten oder Aufnahmen werden niemals an externe Server übertragen oder geteilt.</strong></p>
+          <h2>2. Anonyme Produktanalysen &amp; Datenschutz</h2>
+          <ul>
+            <li>Wir erheben <strong>keine</strong> personenbezogenen Daten, verlangen kein Konto, lesen keine Hardware-IDs (IDFA, IMEI, Android ID, MAC) aus und betreiben kein App-übergreifendes Tracking.</li>
+            <li>MuseBox enthält <strong>keine</strong> Werbe-SDKs von Drittanbietern.</li>
+            <li>Um die Nutzung der Werkzeuge zu verbessern, sendet MuseBox ausschließlich anonyme Nutzungsereignisse (geöffnetes Tool, Nutzungsdauer, Design/Sprache, OS-/App-Version) mit einer lokal generierten Zufalls-ID an <strong>Mixpanel (USA)</strong>. Mixpanel leitet grobe Land/Region/Stadt-Angaben aus der Anfrage-IP ab und verwirft die IP sofort ohne Speicherung. GPS-Standortdaten oder Audioinhalte werden niemals erhoben.</li>
+          </ul>
+          <h2>3. Freiwillige Unterstützung &amp; In-App-Käufe</h2>
+          <p>Alle 24 Kernwerkzeuge sind zu 100 % kostenlos und werbefrei. Optionale einmalige Trinkgelder (die dauerhaft zusätzliche Farbthemen freischalten) werden ausschließlich über den Apple App Store oder Google Play abgewickelt.</p>
+          <h2>4. Datenlöschung</h2>
+          <p>Du kannst Aufnahmen und Lesezeichen jederzeit in der App löschen oder alle lokalen Daten samt lokaler Zufalls-ID durch Deinstallation von MuseBox dauerhaft entfernen.</p>
+          <h2>5. Kontakt</h2>
+          <p>Fragen oder Support: ${MAIL}.</p>`
+      },
+      'fr': {
+        title: 'Politique de confidentialité — MuseBox', back: '← Retour à MuseBox',
+        html: `
+          <h1>Politique de confidentialité de MuseBox</h1>
+          <p><strong>Date d’entrée en vigueur :</strong> 24 décembre 2026</p>
+          <p>MuseBox est une application de pratique musicale et vocale conçue hors ligne. L’analyse audio, le suivi de hauteur, la lecture et les enregistrements s’effectuent à 100 % localement sur votre appareil.</p>
+          <h2>1. Accès au microphone et données audio</h2>
+          <p>MuseBox demande l’accès au microphone uniquement pour analyser votre justesse, vos accords, le BPM ou le volume en temps réel et, lorsque vous appuyez sur Enregistrer, sauvegarder une prise WAV locale. <strong>Aucun flux micro ni enregistrement n’est jamais transmis ou envoyé vers des serveurs externes.</strong></p>
+          <h2>2. Statistiques anonymes et confidentialité</h2>
+          <ul>
+            <li>Nous ne collectons <strong>aucune</strong> donnée personnelle, n’exigeons aucun compte, ne lisons aucun identifiant matériel (IDFA, IMEI, Android ID, MAC) et n’effectuons aucun suivi inter-applications.</li>
+            <li>MuseBox ne contient <strong>aucun</strong> SDK publicitaire tiers.</li>
+            <li>Pour améliorer nos outils, MuseBox envoie uniquement des événements d’interaction strictement anonymes (outil ouvert, durée, thème/langue, version OS/app) via un identifiant aléatoire local à <strong>Mixpanel (États-Unis)</strong>. Mixpanel déduit uniquement le pays/région/ville approximatif depuis l’IP puis supprime immédiatement l’adresse IP sans la stocker. Aucune position GPS précise ni aucun contenu audio n’est collecté.</li>
+          </ul>
+          <h2>3. Pourboires volontaires et achats intégrés</h2>
+          <p>Les 24 outils principaux sont 100 % gratuits et sans publicité. Les pourboires ponctuels facultatifs (débloquant des thèmes supplémentaires) sont traités exclusivement par l’Apple App Store ou Google Play.</p>
+          <h2>4. Suppression des données</h2>
+          <p>Vous pouvez supprimer vos prises et repères à tout moment dans l’application, ou désinstaller MuseBox pour effacer définitivement toutes les données locales et réinitialiser l’identifiant anonyme.</p>
+          <h2>5. Contact</h2>
+          <p>Questions ou assistance : ${MAIL}.</p>`
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && DOCS[q]) return q;
+      const saved = localStorage.getItem('musebox_web_lang');
+      if (saved && DOCS[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo') || nav.includes('hant')) return 'zh-TW';
+      if (nav.startsWith('zh')) return 'zh-CN';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('fr')) return 'fr';
+      return 'en';
+    }
+
+    function applyLang(code) {
+      const d = DOCS[code] || DOCS.en;
+      document.documentElement.lang = code;
+      document.title = d.title;
+      localStorage.setItem('musebox_web_lang', code);
+      document.getElementById('top-back').textContent = d.back;
+      document.getElementById('doc-content').innerHTML = d.html;
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === code));
+    }
+
+    const bar = document.getElementById('lang-bar');
+    LANGS.forEach(([code, label]) => {
+      const b = document.createElement('button');
+      b.className = 'lang-btn';
+      b.dataset.lang = code;
+      b.textContent = label;
+      b.onclick = () => applyLang(code);
+      bar.appendChild(b);
+    });
+    applyLang(detectLang());
+  </script>
 </body>
 </html>

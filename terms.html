@@ -5,25 +5,218 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Service — MuseBox</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #090d16; color: #f8fafc; line-height: 1.7; margin: 0; padding: 40px 20px; }
-    main { max-width: 760px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 16px; padding: 36px; }
-    h1 { margin-top: 0; }
-    h2 { margin-top: 26px; color: #06b6d4; font-size: 1.15rem; }
-    p { color: #cbd5e1; }
-    a { color: #06b6d4; }
+    :root {
+      --bg: #ffffff; --surface: #f4f6fa; --border: #dce3ee;
+      --cyan: #0284c7; --text: #0f172a; --muted: #334155; --cta-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0d14; --surface: #121826; --border: #243047;
+        --cyan: #38bdf8; --text: #f8fafc; --muted: #cbd5e1; --cta-text: #06131c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; margin: 0; padding: 28px 16px 48px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .back-link { color: var(--cyan); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: var(--cyan); color: var(--cta-text); border-color: var(--cyan); }
+    main { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    h1 { margin-top: 0; font-size: 1.7rem; }
+    h2 { margin-top: 26px; color: var(--cyan); font-size: 1.12rem; }
+    p { color: var(--muted); }
+    a { color: var(--cyan); }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Terms of Service</h1>
-    <p><strong>Effective Date:</strong> December 19, 2026</p>
-    <h2>1. License &amp; Local Media</h2>
-    <p>MuseBox processes audio and video files that you already own locally on your device. You are responsible for ensuring you have the right to use any local media files you import.</p>
-    <h2>2. Free Core Tools &amp; Optional Tips</h2>
-    <p>All core practice tools in MuseBox are free with zero ads. Optional one-time tips to support indie development (unlocking bonus studio accent themes) are billed and managed exclusively through Google Play or the Apple App Store. There are no auto-renewing subscriptions.</p>
-    <h2>3. Disclaimer</h2>
-    <p>MuseBox is provided "as is" for musical practice and educational purposes.</p>
-    <p style="margin-top: 28px;"><a href="index.html">← Back to MuseBox Home</a></p>
-  </main>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" id="top-back" href="index.html">← MuseBox</a>
+      <div class="lang-bar" id="lang-bar" aria-label="Language selector"></div>
+    </div>
+
+    <main id="doc-content">
+      <h1>Terms of Service</h1>
+      <p><strong>Effective Date:</strong> December 24, 2026</p>
+      <p>By downloading or using MuseBox, you agree to these Terms of Service.</p>
+      <h2>1. License &amp; User Content</h2>
+      <p>MuseBox grants you a personal, non-transferable license to use the app for music and vocal practice. You retain full ownership of all audio recordings and exported MIDI/WAV files you create on your device. You are responsible for ensuring you have the right to import any third-party audio or video files for personal practice.</p>
+      <h2>2. Free Core Tools &amp; Optional Voluntary Tips</h2>
+      <p>All 24 core music and vocal practice tools in MuseBox are provided free of charge and without ads. Optional one-time consumable tips (which permanently unlock bonus studio accent themes as a thank-you) are billed through Google Play or the Apple App Store under their respective payment and refund policies.</p>
+      <h2>3. Disclaimer</h2>
+      <p>MuseBox is provided "as is" without warranties of any kind. Pitch, chord, BPM, and SPL readings are intended for music education and practice purposes only and are not certified scientific measurement instruments.</p>
+      <h2>4. Contact</h2>
+      <p>Support: <a href="mailto:wukongsun.monkeyking@gmail.com">wukongsun.monkeyking@gmail.com</a></p>
+    </main>
+  </div>
+
+  <script>
+    const LANGS = [
+      ['en', 'EN'], ['zh-CN', '简中'], ['zh-TW', '繁中'], ['ja', '日本語'],
+      ['ko', '한국어'], ['es', 'ES'], ['de', 'DE'], ['fr', 'FR']
+    ];
+    const MAIL = '<a href="mailto:wukongsun.monkeyking@gmail.com">wukongsun.monkeyking@gmail.com</a>';
+    const DOCS = {
+      'en': {
+        title: 'Terms of Service — MuseBox', back: '← Back to MuseBox',
+        html: `
+          <h1>Terms of Service</h1>
+          <p><strong>Effective Date:</strong> December 24, 2026</p>
+          <p>By downloading or using MuseBox, you agree to these Terms of Service.</p>
+          <h2>1. License &amp; User Content</h2>
+          <p>MuseBox grants you a personal, non-transferable license to use the app for music and vocal practice. You retain full ownership of all audio recordings and exported MIDI/WAV files you create on your device. You are responsible for ensuring you have the right to import any third-party audio or video files for personal practice.</p>
+          <h2>2. Free Core Tools &amp; Optional Voluntary Tips</h2>
+          <p>All 24 core music and vocal practice tools in MuseBox are provided free of charge and without ads. Optional one-time consumable tips (which permanently unlock bonus studio accent themes as a thank-you) are billed through Google Play or the Apple App Store under their respective payment and refund policies.</p>
+          <h2>3. Disclaimer</h2>
+          <p>MuseBox is provided "as is" without warranties of any kind. Pitch, chord, BPM, and SPL readings are intended for music education and practice purposes only and are not certified scientific measurement instruments.</p>
+          <h2>4. Contact</h2>
+          <p>Support: ${MAIL}</p>`
+      },
+      'zh-CN': {
+        title: '使用条款 — 乐匣 MuseBox', back: '← 返回乐匣 MuseBox',
+        html: `
+          <h1>乐匣（MuseBox）使用条款</h1>
+          <p><strong>生效日期：</strong>2026 年 12 月 24 日</p>
+          <p>下载或使用乐匣（MuseBox）即表示您同意本使用条款。</p>
+          <h2>1. 使用许可与用户内容</h2>
+          <p>我们授予您个人、不可转让的许可，将本应用用于音乐与声乐练习。您在设备上录制的全部音频及导出的 WAV/MIDI 文件归您完全所有。导入第三方音视频文件用于个人扒谱练习时，请确保您已合法获得相应文件的使用权。</p>
+          <h2>2. 核心工具免费与自愿赞赏</h2>
+          <p>乐匣的全部 24 项核心练习工具均免费且无广告提供。可选的一次性赞赏支持（永久解锁额外工作室强调色主题）由 Apple App Store 或 Google Play 负责收款，并适用其各自的支付与退款政策。</p>
+          <h2>3. 免责声明</h2>
+          <p>本应用按“现状”提供，不附带任何明示或默示保证。音准、和弦、BPM 与分贝仪读数仅供音乐学习与日常练习参考，不作为经认证的专业计量仪器使用。</p>
+          <h2>4. 联系方式</h2>
+          <p>技术支持：${MAIL}</p>`
+      },
+      'zh-TW': {
+        title: '使用條款 — 樂匣 MuseBox', back: '← 返回樂匣 MuseBox',
+        html: `
+          <h1>樂匣（MuseBox）使用條款</h1>
+          <p><strong>生效日期：</strong>2026 年 12 月 24 日</p>
+          <p>下載或使用樂匣（MuseBox）即表示您同意本使用條款。</p>
+          <h2>1. 使用授權與使用者內容</h2>
+          <p>我們授予您個人、不可轉讓之授權，以將本應用於音樂與聲樂練習。您於裝置上錄製之音訊及匯出之 WAV/MIDI 檔案完全歸您所有。匯入第三方音影片進行個人練習時，請自行確認合法使用權限。</p>
+          <h2>2. 核心工具免費與自願贊賞</h2>
+          <p>樂匣全部 24 項核心工具均免費且無廣告。可選的一次性贊賞支持（永久解鎖額外強調色主題）透過 Apple App Store 或 Google Play 結帳，並適用各平台之付款與退款規範。</p>
+          <h2>3. 免責聲明</h2>
+          <p>本應用依「現況」提供，不附帶任何明示或默示保證。音準、和弦、BPM 與分貝讀數僅供音樂教育與練習參考，非經認證之科學計量儀器。</p>
+          <h2>4. 聯絡方式</h2>
+          <p>支援信箱：${MAIL}</p>`
+      },
+      'ja': {
+        title: '利用規約 — MuseBox', back: '← MuseBox へ戻る',
+        html: `
+          <h1>MuseBox 利用規約</h1>
+          <p><strong>発効日：</strong>2026年12月24日</p>
+          <p>MuseBoxをダウンロードまたは利用することで、本利用規約に同意したものとみなされます。</p>
+          <h2>1. ライセンスとユーザーコンテンツ</h2>
+          <p>本アプリは音楽およびボーカル練習のための個人的・非譲渡的な利用許諾を提供します。端末内で作成した録音および書き出したWAV/MIDIファイルの権利はすべてユーザーに帰属します。外部の音声・動画ファイルを個人練習用に読み込む際は、適法な利用権限をご自身でご確認ください。</p>
+          <h2>2. 無料コア機能と任意の応援チップ</h2>
+          <p>24個のコア機能はすべて無料・広告なしで提供されます。任意の1回限りの応援チップ（特典テーマ永久解放）はApple App StoreまたはGoogle Playを通じて決済され、各ストアの返金・決済ポリシーが適用されます。</p>
+          <h2>3. 免責事項</h2>
+          <p>本アプリは「現状有姿」で提供されます。音程・コード・BPM・騒音計の測定値は音楽練習・学習目的の参考値であり、認証された計測機器ではありません。</p>
+          <h2>4. お問い合わせ</h2>
+          <p>サポート：${MAIL}</p>`
+      },
+      'ko': {
+        title: '이용약관 — MuseBox', back: '← MuseBox로 돌아가기',
+        html: `
+          <h1>MuseBox 이용약관</h1>
+          <p><strong>시행일:</strong> 2026년 12월 24일</p>
+          <p>MuseBox를 다운로드하거나 사용함으로써 본 이용약관에 동의하게 됩니다.</p>
+          <h2>1. 라이선스 및 사용자 콘텐츠</h2>
+          <p>MuseBox는 음악 및 보컬 연습을 위한 개인적·양도 불가 라이선스를 부여합니다. 기기에서 생성한 모든 녹음 및 내보낸 WAV/MIDI 파일의 소유권은 사용자에게 있습니다. 개인 연습용으로 가져오는 외부 오디오/비디오 파일의 적법한 사용 권한은 사용자가 책임집니다.</p>
+          <h2>2. 무료 핵심 도구 및 자발적 후원</h2>
+          <p>24개 핵심 도구는 모두 무료이며 광고가 없습니다. 선택적 일회성 후원(보너스 테마 영구 해제)은 Apple App Store 또는 Google Play의 결제 및 환불 정책에 따라 처리됩니다.</p>
+          <h2>3. 면책 조항</h2>
+          <p>MuseBox는 어떠한 보증 없이 "있는 그대로" 제공됩니다. 음정, 코드, BPM 및 데시벨 측정값은 음악 학습 및 연습 참고용이며 공인 계측 기기가 아닙니다.</p>
+          <h2>4. 문의</h2>
+          <p>지원: ${MAIL}</p>`
+      },
+      'es': {
+        title: 'Términos de Servicio — MuseBox', back: '← Volver a MuseBox',
+        html: `
+          <h1>Términos de Servicio de MuseBox</h1>
+          <p><strong>Fecha de entrada en vigor:</strong> 24 de diciembre de 2026</p>
+          <p>Al descargar o usar MuseBox, aceptas estos Términos de Servicio.</p>
+          <h2>1. Licencia y contenido del usuario</h2>
+          <p>MuseBox te concede una licencia personal e intransferible para practicar música y canto. Conservas la plena propiedad de tus grabaciones y archivos WAV/MIDI exportados. Eres responsable de contar con los derechos necesarios para importar archivos multimedia de terceros para práctica personal.</p>
+          <h2>2. Herramientas gratuitas y propinas opcionales</h2>
+          <p>Las 24 herramientas principales son gratuitas y sin anuncios. Las propinas puntuales opcionales (que desbloquean temas adicionales) se procesan a través de Apple App Store o Google Play según sus respectivas políticas de pago y reembolso.</p>
+          <h2>3. Exención de responsabilidad</h2>
+          <p>MuseBox se ofrece «tal cual», sin garantías de ningún tipo. Las mediciones de afinación, acordes, BPM y decibelios son solo para práctica musical y no sustituyen instrumentos certificados.</p>
+          <h2>4. Contacto</h2>
+          <p>Soporte: ${MAIL}</p>`
+      },
+      'de': {
+        title: 'Nutzungsbedingungen — MuseBox', back: '← Zurück zu MuseBox',
+        html: `
+          <h1>Nutzungsbedingungen für MuseBox</h1>
+          <p><strong>Gültig ab:</strong> 24. Dezember 2026</p>
+          <p>Mit dem Herunterladen oder Nutzen von MuseBox stimmst du diesen Nutzungsbedingungen zu.</p>
+          <h2>1. Lizenz &amp; Nutzerinhalte</h2>
+          <p>MuseBox gewährt dir eine persönliche, nicht übertragbare Lizenz für Musik- und Gesangsübungen. Alle erstellten Aufnahmen und exportierten WAV/MIDI-Dateien bleiben vollständig dein Eigentum. Du bist selbst dafür verantwortlich, über die Rechte an importierten Mediendateien zu verfügen.</p>
+          <h2>2. Kostenlose Kernfunktionen &amp; freiwillige Unterstützung</h2>
+          <p>Alle 24 Kernwerkzeuge sind kostenlos und werbefrei. Optionale einmalige Trinkgelder (dauerhafte Freischaltung zusätzlicher Farbthemen) werden über den Apple App Store oder Google Play gemäß deren Zahlungs- und Rückerstattungsrichtlinien abgewickelt.</p>
+          <h2>3. Haftungsausschluss</h2>
+          <p>MuseBox wird „wie besehen“ ohne jegliche Gewährleistung bereitgestellt. Tonhöhen-, Akkord-, BPM- und SPL-Messwerte dienen ausschließlich Übungszwecken und sind keine zertifizierten Messgeräte.</p>
+          <h2>4. Kontakt</h2>
+          <p>Support: ${MAIL}</p>`
+      },
+      'fr': {
+        title: 'Conditions d’utilisation — MuseBox', back: '← Retour à MuseBox',
+        html: `
+          <h1>Conditions d’utilisation de MuseBox</h1>
+          <p><strong>Date d’entrée en vigueur :</strong> 24 décembre 2026</p>
+          <p>En téléchargeant ou en utilisant MuseBox, vous acceptez les présentes Conditions d’utilisation.</p>
+          <h2>1. Licence et contenu utilisateur</h2>
+          <p>MuseBox vous accorde une licence personnelle et non transférable pour la pratique musicale et vocale. Vous conservez l’entière propriété de vos enregistrements et fichiers WAV/MIDI exportés. Vous êtes responsable des droits relatifs aux fichiers audio ou vidéo tiers que vous importez pour votre pratique personnelle.</p>
+          <h2>2. Outils gratuits et pourboires facultatifs</h2>
+          <p>Les 24 outils principaux sont gratuits et sans publicité. Les pourboires ponctuels facultatifs (débloquant des thèmes supplémentaires) sont facturés via l’Apple App Store ou Google Play selon leurs politiques de paiement et de remboursement.</p>
+          <h2>3. Clause de non-responsabilité</h2>
+          <p>MuseBox est fourni « tel quel » sans garantie d’aucune sorte. Les mesures de justesse, d’accords, de BPM et de décibels sont destinées uniquement à la pratique musicale et ne constituent pas des instruments certifiés.</p>
+          <h2>4. Contact</h2>
+          <p>Assistance : ${MAIL}</p>`
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && DOCS[q]) return q;
+      const saved = localStorage.getItem('musebox_web_lang');
+      if (saved && DOCS[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo') || nav.includes('hant')) return 'zh-TW';
+      if (nav.startsWith('zh')) return 'zh-CN';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('fr')) return 'fr';
+      return 'en';
+    }
+
+    function applyLang(code) {
+      const d = DOCS[code] || DOCS.en;
+      document.documentElement.lang = code;
+      document.title = d.title;
+      localStorage.setItem('musebox_web_lang', code);
+      document.getElementById('top-back').textContent = d.back;
+      document.getElementById('doc-content').innerHTML = d.html;
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === code));
+    }
+
+    const bar = document.getElementById('lang-bar');
+    LANGS.forEach(([code, label]) => {
+      const b = document.createElement('button');
+      b.className = 'lang-btn';
+      b.dataset.lang = code;
+      b.textContent = label;
+      b.onclick = () => applyLang(code);
+      bar.appendChild(b);
+    });
+    applyLang(detectLang());
+  </script>
 </body>
 </html>

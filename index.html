@@ -3,65 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MuseBox — 24-in-1 Offline Music &amp; Vocal Studio</title>
-  <meta name="description" content="MuseBox is an offline-first music and vocal practice studio for iOS, iPadOS, macOS, and Android: real-time vocal pitch monitor, chromatic tuner, playable instruments, metronome, drum machine, A-B slow-downer, and music theory tools." />
+  <title>MuseBox — Offline Music &amp; Vocal Studio</title>
+  <meta name="description" content="MuseBox is an offline-first music and vocal practice studio with 24 free, ad-free tools for iOS, iPadOS, macOS, and Android." />
   <style>
-    :root { --bg: #0a0d14; --surface: #121826; --border: #243047; --cyan: #38bdf8; --emerald: #34d399; --text: #f8fafc; --muted: #94a3b8; }
+    :root {
+      --bg: #ffffff; --surface: #f4f6fa; --border: #dce3ee;
+      --cyan: #0284c7; --emerald: #059669; --text: #0f172a; --muted: #475569;
+      --pill-bg: rgba(2,132,199,0.10); --pill-bd: rgba(2,132,199,0.28);
+      --hero-glow: rgba(2,132,199,0.10); --cta-text: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0d14; --surface: #121826; --border: #243047;
+        --cyan: #38bdf8; --emerald: #34d399; --text: #f8fafc; --muted: #94a3b8;
+        --pill-bg: rgba(56,189,248,0.14); --pill-bd: rgba(56,189,248,0.35);
+        --hero-glow: rgba(56,189,248,0.16); --cta-text: #06131c;
+      }
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    header { padding: 72px 20px 52px; text-align: center; background: radial-gradient(circle at top, rgba(56,189,248,0.16), transparent 60%); }
-    .pill { display: inline-block; background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; max-width: 740px; margin: 0 auto 16px; }
-    header p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.06rem; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    nav { max-width: 960px; margin: 0 auto; padding: 18px 20px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .mark { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 18px; }
+    .mark span { width: 3px; border-radius: 99px; background: linear-gradient(180deg, var(--cyan), var(--emerald)); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .lang-btn.active { background: var(--cyan); color: var(--cta-text); border-color: var(--cyan); }
+    header { padding: 56px 20px 48px; text-align: center; background: radial-gradient(circle at top, var(--hero-glow), transparent 62%); }
+    .pill { display: inline-block; background: var(--pill-bg); color: var(--cyan); border: 1px solid var(--pill-bd); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; max-width: 760px; margin: 0 auto 16px; }
+    header p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.05rem; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .cta { display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: #06131c; text-decoration: none; font-weight: 800; padding: 13px 24px; border-radius: 12px; }
+    .cta { display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: var(--cta-text); text-decoration: none; font-weight: 800; padding: 13px 24px; border-radius: 12px; }
     .cta-secondary { display: inline-block; background: var(--surface); color: var(--text); border: 1px solid var(--border); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
-    main { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
     .card h3 { color: var(--text); margin-bottom: 8px; font-size: 1.05rem; }
     .card p { color: var(--muted); font-size: 0.94rem; }
-    footer { text-align: center; padding: 32px 20px; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.9rem; }
+    footer { text-align: center; padding: 30px 20px; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.9rem; }
     footer a { color: var(--cyan); margin: 0 12px; text-decoration: none; }
   </style>
 </head>
 <body>
+  <nav>
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <span style="height:15px"></span><span style="height:11px"></span><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span>
+      </span>
+      <span id="brand-name">MuseBox</span>
+    </div>
+    <div class="lang-bar" id="lang-bar" aria-label="Language selector"></div>
+  </nav>
+
   <header>
-    <div class="pill">Offline-First C++20 Audio Engine • Free Core Tools • Zero Ads</div>
-    <h1>MuseBox — Your Pocket Music &amp; Vocal Studio</h1>
-    <p>Everything singers and instrumentalists need in one calm, distraction-free workspace: real-time vocal pitch tracking, multi-instrument tuner, playable instruments, rhythm studio, A-B slow-downer, and music theory tools — on iOS, iPadOS, macOS, and Android.</p>
+    <div class="pill" id="hero-pill">Offline-First C++20 Audio Engine • Free Core Tools • Zero Ads</div>
+    <h1 id="hero-title">MuseBox — Your Pocket Music &amp; Vocal Studio</h1>
+    <p id="hero-desc">Everything singers and instrumentalists need in one calm, distraction-free workspace: real-time vocal pitch tracking, multi-instrument tuner, playable instruments, rhythm studio, A-B slow-downer, and music theory tools — on iOS, iPadOS, macOS, and Android.</p>
     <div class="cta-row">
-      <a class="cta" href="https://play.google.com/store/apps/details?id=std.wukong.musebox">Google Play</a>
-      <a class="cta-secondary" href="mailto:wukongsun.monkeyking@gmail.com?subject=%5BMuseBox%5D%5BSupport%5D%20">Contact Support</a>
+      <a class="cta" id="cta-play" href="https://play.google.com/store/apps/details?id=std.wukong.musebox">Google Play</a>
+      <a class="cta-secondary" id="cta-support" href="mailto:wukongsun.monkeyking@gmail.com?subject=%5BMuseBox%5D%5BSupport%5D%20">Contact Support</a>
     </div>
   </header>
+
   <main>
     <div class="grid">
       <div class="card">
-        <h3>Pitch &amp; Vocal</h3>
-        <p>Real-time piano-roll vocal pitch monitor with WAV/MIDI export, chromatic &amp; multi-instrument tuner, pitch pipe, vocal warm-up coach, range test, and breath trainer.</p>
+        <h3 id="c1-t">Pitch &amp; Vocal</h3>
+        <p id="c1-d">Real-time piano-roll vocal pitch monitor with WAV/MIDI export, chromatic &amp; multi-instrument tuner, pitch pipe, vocal warm-up coach, range test, and breath trainer.</p>
       </div>
       <div class="card">
-        <h3>Playable Instruments</h3>
-        <p>Full-screen low-latency pocket keyboard, acoustic guitar, kalimba, and finger drum pads powered by our shared C++20 polyphonic synthesizer.</p>
+        <h3 id="c2-t">Playable Instruments</h3>
+        <p id="c2-d">Full-screen low-latency pocket keyboard, acoustic guitar, kalimba, and finger drum pads powered by our shared C++20 polyphonic synthesizer.</p>
       </div>
       <div class="card">
-        <h3>Rhythm &amp; Loop</h3>
-        <p>Sample-accurate metronome, 16-step drum machine, 0.25x–2.0x A-B slow-downer with vocal remover, live chord finder, 4-track looper, chord prompter, and auto BPM detector.</p>
+        <h3 id="c3-t">Rhythm &amp; Loop</h3>
+        <p id="c3-d">Sample-accurate metronome, 16-step drum machine, 0.25x–2.0x A-B slow-downer with vocal remover, live chord finder, 4-track looper, chord prompter, and auto BPM detector.</p>
       </div>
       <div class="card">
-        <h3>Theory &amp; Practice</h3>
-        <p>Guitar &amp; piano chord library with capo calculator, interactive Circle of Fifths, fretboard explorer, ear trainer, sight reading quiz, SPL meter, and practice timer.</p>
+        <h3 id="c4-t">Theory &amp; Practice</h3>
+        <p id="c4-d">Guitar &amp; piano chord library with capo calculator, interactive Circle of Fifths, fretboard explorer, ear trainer, sight reading quiz, SPL meter, and practice timer.</p>
       </div>
     </div>
   </main>
+
   <footer>
     <p>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="mailto:wukongsun.monkeyking@gmail.com">Support</a>
+      <a id="link-privacy" href="privacy-policy.html">Privacy Policy</a>
+      <a id="link-terms" href="terms.html">Terms of Service</a>
+      <a id="link-support" href="mailto:wukongsun.monkeyking@gmail.com">Support</a>
     </p>
-    <p style="margin-top: 10px;">© 2026 MuseBox. All rights reserved.</p>
+    <p style="margin-top: 10px;" id="copyright">© 2026 MuseBox. All rights reserved.</p>
   </footer>
+
+  <script>
+    const LANGS = [
+      ['en', 'EN'], ['zh-CN', '简中'], ['zh-TW', '繁中'], ['ja', '日本語'],
+      ['ko', '한국어'], ['es', 'ES'], ['de', 'DE'], ['fr', 'FR']
+    ];
+    const I18N = {
+      'en': {
+        brand: 'MuseBox',
+        pill: 'Offline-First C++20 Audio Engine • Free Core Tools • Zero Ads',
+        title: 'MuseBox — Your Pocket Music & Vocal Studio',
+        desc: 'Everything singers and instrumentalists need in one calm, distraction-free workspace: real-time vocal pitch tracking, multi-instrument tuner, playable instruments, rhythm studio, A-B slow-downer, and music theory tools — on iOS, iPadOS, macOS, and Android.',
+        play: 'Google Play', supportCta: 'Contact Support',
+        c1t: 'Pitch & Vocal', c1d: 'Real-time piano-roll vocal pitch monitor with WAV/MIDI export, chromatic & multi-instrument tuner, pitch pipe, vocal warm-up coach, range test, and breath trainer.',
+        c2t: 'Playable Instruments', c2d: 'Full-screen low-latency pocket keyboard, acoustic guitar, kalimba, and finger drum pads powered by our shared C++20 polyphonic synthesizer.',
+        c3t: 'Rhythm & Loop', c3d: 'Sample-accurate metronome, 16-step drum machine, 0.25x–2.0x A-B slow-downer with vocal remover, live chord finder, 4-track looper, chord prompter, and auto BPM detector.',
+        c4t: 'Theory & Practice', c4d: 'Guitar & piano chord library with capo calculator, interactive Circle of Fifths, fretboard explorer, ear trainer, sight reading quiz, SPL meter, and practice timer.',
+        privacy: 'Privacy Policy', terms: 'Terms of Service', support: 'Support', copy: '© 2026 MuseBox. All rights reserved.'
+      },
+      'zh-CN': {
+        brand: '乐匣 MuseBox',
+        pill: '本地 C++20 音频引擎 • 核心工具永久免费 • 零广告',
+        title: '乐匣 MuseBox — 你的随身音乐与声乐工作室',
+        desc: '把歌手与乐手日常最常用的 24 个专业工具收进一个清爽、无打扰的工作台：实时声乐音准仪、多乐器调音器、随身乐器、节拍鼓机、音视频不变调慢放扒谱与乐理练耳——全平台支持 iOS、iPadOS、macOS 与 Android。',
+        play: '前往 Google Play', supportCta: '联系支持 / 反馈',
+        c1t: '调音与练唱', c1d: '实时钢琴卷帘声乐音准与 WAV/MIDI 导出、半音阶与多乐器指针调音器、定音笛、开嗓教练、测音域与气息训练。',
+        c2t: '随身乐器', c2d: '全屏自适应低延迟随身键盘、民谣吉他、拇指琴与打击垫，由跨平台 C++20 多音复音合成器实时驱动。',
+        c3t: '节拍与扒谱', c3d: '采样级零漂移节拍器、16 步鼓机、0.25x–2.0x 音视频不变调慢放与人声消除、实时和弦识别、四轨 Looper、和弦提词器与自动测速。',
+        c4t: '乐理与练琴', c4d: '吉他与钢琴和弦库及变调夹换算、交互五度圈、指板音阶、听音练耳、五线谱识谱、声压分贝仪与练琴计时打卡。',
+        privacy: '隐私政策', terms: '使用条款', support: '联系我们', copy: '© 2026 乐匣 MuseBox。保留所有权利。'
+      },
+      'zh-TW': {
+        brand: '樂匣 MuseBox',
+        pill: '本機 C++20 音訊引擎 • 核心工具永久免費 • 零廣告',
+        title: '樂匣 MuseBox — 你的隨身音樂與聲樂工作室',
+        desc: '將歌手與樂手最常用的 24 項專業工具整合在清爽無干擾的工作台：即時聲樂音準儀、多樂器調音器、隨身樂器、節拍鼓機、音影片不變調慢放抓歌與樂理練耳——支援 iOS、iPadOS、macOS 與 Android。',
+        play: '前往 Google Play', supportCta: '聯絡支援 / 回饋',
+        c1t: '調音與練唱', c1d: '即時鋼琴捲簾聲樂音準與 WAV/MIDI 匯出、半音階與多樂器調音器、定音笛、開嗓教練、測音域與氣息訓練。',
+        c2t: '隨身樂器', c2d: '全螢幕自適應低延遲隨身鍵盤、木吉他、拇指琴與打擊墊，由跨平台 C++20 多音合成器驅動。',
+        c3t: '節拍與抓歌', c3d: '零漂移節拍器、16 步鼓機、0.25x–2.0x 音影片不變調慢放與人聲消除、即時和弦辨識、四軌 Looper、和弦提詞器與自動測速。',
+        c4t: '樂理與練琴', c4d: '吉他與鋼琴和弦庫及移調夾換算、互動五度圈、指板音階、聽音練耳、五線譜視譜、聲壓分貝計與練琴計時。',
+        privacy: '隱私政策', terms: '使用條款', support: '聯絡我們', copy: '© 2026 樂匣 MuseBox。保留所有權利。'
+      },
+      'ja': {
+        brand: 'MuseBox',
+        pill: 'オフライン C++20 音源 • コア機能すべて無料 • 広告なし',
+        title: 'MuseBox — ポケット音楽＆ボーカル練習スタジオ',
+        desc: 'リアルタイム音程モニター、多楽器チューナー、携帯楽器、メトロノーム＆ドラムマシン、音程維持スロー再生、音楽理論ツールなど24機能を1つに。iOS・iPadOS・macOS・Android対応。',
+        play: 'Google Play', supportCta: 'お問い合わせ',
+        c1t: '音程＆ボーカル', c1d: 'リアルタイム音程グラフ（WAV/MIDI出力対応）、クロマチック＆多楽器チューナー、ピッチパイプ、発声コーチ、音域テスト、ブレストレーナー。',
+        c2t: '携帯楽器', c2d: '低遅延C++20ポリフォニック音源によるキーボード、ギター、カリンバ、ドラムパッド。',
+        c3t: 'リズム＆耳コピ', c3d: '高精度メトロノーム、16ステップドラムマシン、0.25x〜2.0x音程維持スロー再生＆A-Bループ、コード検出、4トラックルーパー、BPM測定。',
+        c4t: '理論＆練習', c4d: 'コード表＆カポ計算、五度圏、指板スケール、聴音トレーニング、譜読みクイズ、騒音計、練習タイマー。',
+        privacy: 'プライバシーポリシー', terms: '利用規約', support: 'サポート', copy: '© 2026 MuseBox. All rights reserved.'
+      },
+      'ko': {
+        brand: 'MuseBox',
+        pill: '오프라인 C++20 오디오 엔진 • 핵심 기능 무료 • 광고 없음',
+        title: 'MuseBox — 포켓 음악 및 보컬 연습 스튜디오',
+        desc: '실시간 보컬 음정 모니터, 다악기 튜너, 휴대용 악기, 메트로놈, 드럼 머신, 속도 조절 A-B 반복, 음악 이론 도구까지 24가지 도구를 하나로. iOS, iPadOS, macOS, Android 지원.',
+        play: 'Google Play', supportCta: '문의 및 피드백',
+        c1t: '음정 및 보컬', c1d: '실시간 보컬 음정 그래프(WAV/MIDI 내보내기), 크로매틱·다악기 튜너, 피치파이프, 발성 코치, 음역대 테스트, 호흡 트레이너.',
+        c2t: '휴대용 악기', c2d: '저지연 C++20 폴리포닉 신스로 구동되는 키보드, 기타, 칼림바, 드럼 패드.',
+        c3t: '리듬 및 루프', c3d: '정밀 메트로놈, 16스텝 드럼 머신, 0.25x–2.0x 음정 유지 슬로우 재생 및 보컬 제거, 실시간 코드 감지, 4트랙 루퍼, 자동 BPM.',
+        c4t: '이론 및 연습', c4d: '코드 사전·카포 계산기, 5도권, 지판 스케일, 청음 훈련, 악보 읽기 퀴즈, 데시벨 측정기, 연습 타이머.',
+        privacy: '개인정보 처리방침', terms: '이용약관', support: '지원', copy: '© 2026 MuseBox. All rights reserved.'
+      },
+      'es': {
+        brand: 'MuseBox',
+        pill: 'Motor de audio C++20 offline • Herramientas gratuitas • Sin anuncios',
+        title: 'MuseBox — Tu estudio musical y vocal de bolsillo',
+        desc: '24 herramientas esenciales para cantantes y músicos en un espacio limpio y sin anuncios: afinación vocal en tiempo real, afinador, instrumentos portátiles, metrónomo, ralentizador A-B y teoría musical.',
+        play: 'Google Play', supportCta: 'Soporte',
+        c1t: 'Afinación y Voz', c1d: 'Monitor de tono vocal con exportación WAV/MIDI, afinador cromático y multiinstrumento, diapasón, entrenador vocal, rango y respiración.',
+        c2t: 'Instrumentos', c2d: 'Teclado, guitarra acústica, kalimba y pads de batería a pantalla completa con baja latencia.',
+        c3t: 'Ritmo y Bucle', c3d: 'Metrónomo de precisión, caja de ritmos de 16 pasos, ralentizador 0.25x–2.0x con bucle A-B, detector de acordes, looper de 4 pistas y BPM automático.',
+        c4t: 'Teoría y Práctica', c4d: 'Acordes y cejilla, círculo de quintas, diapasón de escalas, entrenamiento auditivo, lectura musical, medidor SPL y temporizador.',
+        privacy: 'Política de privacidad', terms: 'Términos de servicio', support: 'Soporte', copy: '© 2026 MuseBox. Todos los derechos reservados.'
+      },
+      'de': {
+        brand: 'MuseBox',
+        pill: 'Offline C++20 Audio-Engine • Kostenlose Kernfunktionen • Werbefrei',
+        title: 'MuseBox — Dein mobiles Musik- & Gesangsstudio',
+        desc: '24 fokussierte Werkzeuge für Sänger und Musiker ohne Werbung: Gesangstonhöhen-Monitor, Stimmgerät, spielbare Instrumente, Metronom, A-B-Slowdowner und Musiktheorie für iOS, iPadOS, macOS und Android.',
+        play: 'Google Play', supportCta: 'Support kontaktieren',
+        c1t: 'Stimmung & Gesang', c1d: 'Echtzeit-Tonhöhenverlauf mit WAV/MIDI-Export, chromatisches Stimmgerät, Stimmpfeife, Stimm-Coach, Stimmumfang und Atemtrainer.',
+        c2t: 'Instrumente', c2d: 'Vollbild-Keyboard, Gitarre, Kalimba und Drum-Pads mit geringer Latenz und C++20-Synthesizer.',
+        c3t: 'Rhythmus & Loop', c3d: 'Sample-genaues Metronom, 16-Step-Drum-Machine, 0,25x–2,0x Slowdowner mit A-B-Loop, Akkorderkennung, 4-Spur-Looper und Auto-BPM.',
+        c4t: 'Theorie & Üben', c4d: 'Akkorde & Kapodaster, Quintenzirkel, Griffbrett, Gehörbildung, Notenlesen, Schallpegelmesser und Übe-Timer.',
+        privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', support: 'Support', copy: '© 2026 MuseBox. Alle Rechte vorbehalten.'
+      },
+      'fr': {
+        brand: 'MuseBox',
+        pill: 'Moteur audio C++20 hors ligne • Outils gratuits • Sans publicité',
+        title: 'MuseBox — Votre studio musical et vocal de poche',
+        desc: '24 outils essentiels pour chanteurs et musiciens dans une interface épurée et sans pub : justesse vocale en temps réel, accordeur, instruments jouables, métronome, ralentisseur A-B et théorie musicale.',
+        play: 'Google Play', supportCta: 'Contacter le support',
+        c1t: 'Justesse et Voix', c1d: 'Moniteur vocal avec export WAV/MIDI, accordeur chromatique et multi-instruments, diapason, coach vocal, tessiture et respiration.',
+        c2t: 'Instruments', c2d: 'Clavier, guitare acoustique, kalimba et pads de batterie plein écran à faible latence.',
+        c3t: 'Rythme et Boucle', c3d: 'Métronome précis, boîte à rythmes 16 pas, ralentisseur 0,25x–2,0x avec boucle A-B, détection d’accords, looper 4 pistes et BPM auto.',
+        c4t: 'Théorie et Pratique', c4d: 'Accords et capodastre, cycle des quintes, manche de gammes, entraînement auditif, lecture à vue, sonomètre SPL et minuteur.',
+        privacy: 'Confidentialité', terms: 'Conditions d’utilisation', support: 'Support', copy: '© 2026 MuseBox. Tous droits réservés.'
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q && I18N[q]) return q;
+      const saved = localStorage.getItem('musebox_web_lang');
+      if (saved && I18N[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo') || nav.includes('hant')) return 'zh-TW';
+      if (nav.startsWith('zh')) return 'zh-CN';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      if (nav.startsWith('es')) return 'es';
+      if (nav.startsWith('de')) return 'de';
+      if (nav.startsWith('fr')) return 'fr';
+      return 'en';
+    }
+
+    function applyLang(code) {
+      const t = I18N[code] || I18N.en;
+      document.documentElement.lang = code;
+      localStorage.setItem('musebox_web_lang', code);
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('hero-pill').textContent = t.pill;
+      document.getElementById('hero-title').textContent = t.title;
+      document.getElementById('hero-desc').textContent = t.desc;
+      document.getElementById('cta-play').textContent = t.play;
+      document.getElementById('cta-support').textContent = t.supportCta;
+      document.getElementById('c1-t').textContent = t.c1t; document.getElementById('c1-d').textContent = t.c1d;
+      document.getElementById('c2-t').textContent = t.c2t; document.getElementById('c2-d').textContent = t.c2d;
+      document.getElementById('c3-t').textContent = t.c3t; document.getElementById('c3-d').textContent = t.c3d;
+      document.getElementById('c4-t').textContent = t.c4t; document.getElementById('c4-d').textContent = t.c4d;
+      document.getElementById('link-privacy').textContent = t.privacy;
+      document.getElementById('link-terms').textContent = t.terms;
+      document.getElementById('link-support').textContent = t.support;
+      document.getElementById('copyright').textContent = t.copy;
+      document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === code));
+    }
+
+    const bar = document.getElementById('lang-bar');
+    LANGS.forEach(([code, label]) => {
+      const b = document.createElement('button');
+      b.className = 'lang-btn';
+      b.dataset.lang = code;
+      b.textContent = label;
+      b.onclick = () => applyLang(code);
+      bar.appendChild(b);
+    });
+    applyLang(detectLang());
+  </script>
 </body>
 </html>
