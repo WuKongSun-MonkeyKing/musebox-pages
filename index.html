@@ -34,6 +34,8 @@
     h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.15; max-width: 760px; margin: 0 auto 16px; }
     header p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.05rem; }
     .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .platform-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .platform-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
     .cta { display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: var(--cta-text); text-decoration: none; font-weight: 800; padding: 13px 24px; border-radius: 12px; }
     .cta-secondary { display: inline-block; background: var(--surface); color: var(--text); border: 1px solid var(--border); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
     main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
@@ -60,9 +62,14 @@
     <div class="pill" id="hero-pill">Offline-First C++20 Audio Engine • Free Core Tools • Zero Ads</div>
     <h1 id="hero-title">MuseBox — Your Pocket Music &amp; Vocal Studio</h1>
     <p id="hero-desc">Everything singers and instrumentalists need in one calm, distraction-free workspace: real-time vocal pitch tracking, multi-instrument tuner, playable instruments, rhythm studio, A-B slow-downer, and music theory tools — on iOS, iPadOS, macOS, and Android.</p>
+    <div class="platform-row">
+      <span class="platform-chip" id="plat-ios">iOS &amp; iPadOS · App Store</span>
+      <span class="platform-chip" id="plat-android">Android · Google Play</span>
+      <span class="platform-chip" id="plat-macos">macOS</span>
+    </div>
     <div class="cta-row">
-      <a class="cta" id="cta-play" href="https://play.google.com/store/apps/details?id=std.wukong.musebox">Google Play</a>
-      <a class="cta-secondary" id="cta-support" href="mailto:wukongsun.monkeyking@gmail.com?subject=%5BMuseBox%5D%5BSupport%5D%20">Contact Support</a>
+      <a class="cta" id="cta-support" href="mailto:wukongsun.monkeyking@gmail.com?subject=%5BMuseBox%5D%5BSupport%5D%20">Contact Support</a>
+      <a class="cta-secondary" id="cta-privacy" href="privacy-policy.html">Privacy Policy</a>
     </div>
   </header>
 
@@ -224,8 +231,8 @@
       document.getElementById('hero-pill').textContent = t.pill;
       document.getElementById('hero-title').textContent = t.title;
       document.getElementById('hero-desc').textContent = t.desc;
-      document.getElementById('cta-play').textContent = t.play;
       document.getElementById('cta-support').textContent = t.supportCta;
+      document.getElementById('cta-privacy').textContent = t.privacy;
       document.getElementById('c1-t').textContent = t.c1t; document.getElementById('c1-d').textContent = t.c1d;
       document.getElementById('c2-t').textContent = t.c2t; document.getElementById('c2-d').textContent = t.c2d;
       document.getElementById('c3-t').textContent = t.c3t; document.getElementById('c3-d').textContent = t.c3d;
