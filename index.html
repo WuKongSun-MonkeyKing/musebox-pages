@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuseBox — 24-in-1 Offline Music &amp; Vocal Studio</title>
+  <meta name="description" content="MuseBox is an offline-first music and vocal practice studio for iOS, iPadOS, macOS, and Android: real-time vocal pitch monitor, chromatic tuner, playable instruments, metronome, drum machine, A-B slow-downer, and music theory tools." />
+  <style>
+    :root { --bg: #0a0d14; --surface: #121826; --border: #243047; --cyan: #38bdf8; --emerald: #34d399; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { padding: 72px 20px 52px; text-align: center; background: radial-gradient(circle at top, rgba(56,189,248,0.16), transparent 60%); }
+    .pill { display: inline-block; background: rgba(56,189,248,0.14); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.15; max-width: 740px; margin: 0 auto 16px; }
+    header p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.06rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .cta { display: inline-block; background: linear-gradient(135deg, var(--cyan), var(--emerald)); color: #06131c; text-decoration: none; font-weight: 800; padding: 13px 24px; border-radius: 12px; }
+    .cta-secondary { display: inline-block; background: var(--surface); color: var(--text); border: 1px solid var(--border); text-decoration: none; font-weight: 700; padding: 13px 24px; border-radius: 12px; }
+    main { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card h3 { color: var(--text); margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    footer { text-align: center; padding: 32px 20px; color: var(--muted); border-top: 1px solid var(--border); font-size: 0.9rem; }
+    footer a { color: var(--cyan); margin: 0 12px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">Offline-First C++20 Audio Engine • Free Core Tools • Zero Ads</div>
+    <h1>MuseBox — Your Pocket Music &amp; Vocal Studio</h1>
+    <p>Everything singers and instrumentalists need in one calm, distraction-free workspace: real-time vocal pitch tracking, multi-instrument tuner, playable instruments, rhythm studio, A-B slow-downer, and music theory tools — on iOS, iPadOS, macOS, and Android.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://play.google.com/store/apps/details?id=std.wukong.musebox">Google Play</a>
+      <a class="cta-secondary" href="mailto:wukongsun.monkeyking@gmail.com?subject=%5BMuseBox%5D%5BSupport%5D%20">Contact Support</a>
+    </div>
+  </header>
+  <main>
+    <div class="grid">
+      <div class="card">
+        <h3>Pitch &amp; Vocal</h3>
+        <p>Real-time piano-roll vocal pitch monitor with WAV/MIDI export, chromatic &amp; multi-instrument tuner, pitch pipe, vocal warm-up coach, range test, and breath trainer.</p>
+      </div>
+      <div class="card">
+        <h3>Playable Instruments</h3>
+        <p>Full-screen low-latency pocket keyboard, acoustic guitar, kalimba, and finger drum pads powered by our shared C++20 polyphonic synthesizer.</p>
+      </div>
+      <div class="card">
+        <h3>Rhythm &amp; Loop</h3>
+        <p>Sample-accurate metronome, 16-step drum machine, 0.25x–2.0x A-B slow-downer with vocal remover, live chord finder, 4-track looper, chord prompter, and auto BPM detector.</p>
+      </div>
+      <div class="card">
+        <h3>Theory &amp; Practice</h3>
+        <p>Guitar &amp; piano chord library with capo calculator, interactive Circle of Fifths, fretboard explorer, ear trainer, sight reading quiz, SPL meter, and practice timer.</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:wukongsun.monkeyking@gmail.com">Support</a>
+    </p>
+    <p style="margin-top: 10px;">© 2026 MuseBox. All rights reserved.</p>
+  </footer>
+</body>
+</html>
